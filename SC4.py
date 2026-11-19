@@ -25,4 +25,4 @@ for Pc in range(1, Pc + 1):
 
 print(rating_list)
 total = sum(rating_list) / len(rating_list)
-print(total)
+print(f"Overall Rating is {total}!")
