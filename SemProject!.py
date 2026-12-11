@@ -100,28 +100,29 @@ enemyDict = {
 # 5. Repeat steps 2-5 until one of the characters is dead.
 
 Start = input("Press E to start! ")
-CharacterSelect = input("Choose your character. Laezel, Shadowhear, Gale, or Astarion: ")
-if CharacterSelect == "Laezel" or CharacterSelect == "Shadowhear" or CharacterSelect == "Gale" or CharacterSelect == "Astarion":
-    pass
-else:
-    print("Invalid character. Please try again.")
-    exit()
-if CharacterSelect == "Laezel":
-    enemy = random.choice(list(enemyDict.keys()))
-    print(f"{CharacterSelect} is fighting {enemy}")
-    time.sleep(0.3)
-    roll = random.randint(1,20)
-    laezel1 = roll + partyDict["Laezel"]["AtkMod"]
-    if roll > enemy
-elif CharacterSelect == "Shadowhear":
-    enemy = random.choice(list(enemyDict.keys()))
-    print(f"{CharacterSelect} is fighting {enemy}")
-    time.sleep(0.3)
-elif CharacterSelect == "Gale":
-    enemy = random.choice(list(enemyDict.keys()))
-    print(f"{CharacterSelect} is fighting {enemy}")
-    time.sleep(0.3)
-elif CharacterSelect == "Astarion":
-    enemy = random.choice(list(enemyDict.keys()))
-    print(f"{CharacterSelect} is fighting {enemy}")
-    time.sleep(0.3)
+CharacterSelect = input("Choose your character. Laezel, Shadowheart, Gale, or Astarion: ")
+monster = random.choice(list(enemyDict.keys()))
+print(f"{partyDict[CharacterSelect]["HP"]}:, {enemyDict[monster]["HP"]}")
+while partyDict[CharacterSelect]["HP"] >= 1:
+    time.sleep(1)
+    print(f"{CharacterSelect} rols d20")
+    rand1 = random.randint(1, 20)
+    if rand1 > enemyDict[monster]["AC"]:
+            enemyDict[monster]["HP"] -= partyDict[CharacterSelect]["Damage"]
+            print(f"{CharacterSelect}'s health is {partyDict[CharacterSelect]["HP"]}")
+            time.sleep(1)
+            print(f"the {monster}'s health is {enemyDict[monster]["HP"]}")
+    else:
+        pass
+    roll2 = random.randint(1, 20)
+    print(f"{monster} attacks!")
+    if roll2 < partyDict[CharacterSelect]["Init"]:
+        print(f"The {monster} missed!")
+    else: roll2 >= partyDict[CharacterSelect]["Init"]
+        print(f"The {monster} hit!")
+
+
+
+
+
+
