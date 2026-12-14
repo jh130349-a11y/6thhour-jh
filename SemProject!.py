@@ -99,27 +99,48 @@ enemyDict = {
 
 # 5. Repeat steps 2-5 until one of the characters is dead.
 
-Start = input("Press E to start! ")
-CharacterSelect = input("Choose your character. Laezel, Shadowheart, Gale, or Astarion: ")
+start = input("Press E to start! ")
+CharacterSelect = input("Choose your character. Laezel, Shadowheart, Gale, or Astarion! ")
+
 monster = random.choice(list(enemyDict.keys()))
-print(f"{partyDict[CharacterSelect]["HP"]}:, {enemyDict[monster]["HP"]}")
-while partyDict[CharacterSelect]["HP"] >= 1:
-    time.sleep(1)
-    print(f"{CharacterSelect} rols d20")
-    rand1 = random.randint(1, 20)
-    if rand1 > enemyDict[monster]["AC"]:
-            enemyDict[monster]["HP"] -= partyDict[CharacterSelect]["Damage"]
-            print(f"{CharacterSelect}'s health is {partyDict[CharacterSelect]["HP"]}")
-            time.sleep(1)
-            print(f"the {monster}'s health is {enemyDict[monster]["HP"]}")
+
+while partyDict[CharacterSelect]["HP"] > 0:
+    time.sleep(0.6)
+    print(f"{CharacterSelect}'s HP is {partyDict[CharacterSelect]["HP"]}")
+    print(f"{CharacterSelect} is fighting {monster}")
+
+    rollplayer = random.randint(1, 20)
+    rollinput = input(f"{CharacterSelect} rolls d20. [press any key to continue] ")
+
+    print(rollplayer)
+
+    rollenemy = random.randint(1, 20)
+    rollinput2 = input(f"{monster} rolls d20. [press any key to continue] ")
+
+    print(rollenemy)
+
+    print(f"the {monster} attacks!")
+
+    if rollenemy < partyDict[CharacterSelect]["Init"]:
+        print("Miss!")
     else:
-        pass
-    roll2 = random.randint(1, 20)
-    print(f"{monster} attacks!")
-    if roll2 < partyDict[CharacterSelect]["Init"]:
-        print(f"The {monster} missed!")
-    else: roll2 >= partyDict[CharacterSelect]["Init"]
-        print(f"The {monster} hit!")
+        print("Its a hit!")
+        partyDict[CharacterSelect]["HP"] -= enemyDict[monster]["Damage"]
+
+    print(f"{CharacterSelect} attacks!")
+
+    if rollplayer < enemyDict[monster]["Init"]:
+        print("Miss!")
+    else:
+        print("Its a hit!")
+        enemyDict[monster]["HP"] -= partyDict[CharacterSelect]["Damage"]
+
+    if partyDict[CharacterSelect]["HP"] <= 0:
+        print("You Lost!")
+        break
+    else:
+        print("You Win!")
+        break
 
 
 
